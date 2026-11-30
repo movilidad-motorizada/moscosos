@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solicitud de Moscosos</title>
+
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body>
+
+<div class="container">
+
+    <header>
+        <h1>Solicitud de Días de Libre Disposición</h1>
+        <p>Seleccione un día en el calendario</p>
+    </header>
+
+    <div id="calendar"></div>
+
+    <div class="actions">
+        <button id="btnSolicitar" disabled>
+            Solicitar
+        </button>
+    </div>
+
+</div>
+
+<div id="modal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <span class="close">&times;</span>
+
+        <h2>Nueva Solicitud</h2>
+
+        <form id="formSolicitud">
+
+            <label>Usuario</label>
+            <input type="text" id="usuario" required>
+
+            <label>Especialidad</label>
+            <input type="text" id="especialidad" required>
+
+            <label>NRP</label>
+            <input type="text" id="nrp" required>
+
+            <label>Dirección</label>
+            <input type="text" id="direccion" required>
+
+            <label>Fecha Solicitada</label>
+            <input type="text" id="fechaSeleccionada" readonly>
+
+            <button type="submit">
+                Enviar Solicitud
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+body{
+    margin:0;
+    padding:0;
+    font-family:Segoe UI,sans-serif;
+    background:#f4f4f4;
+}
+
+.container{
+    width:95%;
+    max-width:1200px;
+    margin:auto;
+}
+
+header{
+    text-align:center;
+    padding:20px;
+}
+
+#calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+}
+
+.day{
+    background:white;
+    border-radius:8px;
+    min-height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    border:1px solid #ccc;
+}
+
+.day.disabled{
+    background:#d9d9d9;
+    cursor:not-allowed;
+}
+
+.day.yellow{
+    background:#ffd966;
+}
+
+.day.red{
+    background:#ff6666;
+    color:white;
+}
+
+.day.selected{
+    background:#0f6cbd;
+    color:white;
+}
+
+.actions{
+    margin-top:20px;
+    text-align:center;
+}
+
+button{
+    padding:12px 20px;
+    border:none;
+    background:#0f6cbd;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+.modal{
+    position:fixed;
+    left:0;
+    top:0;
+    height:95%;
+    width:95%;
+    background:rgba(0,0,0,.6);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.hidden{
+    display:none;
+}
+
+.modal-content{
+    background:white;
+    width:700px;
+    padding:20px;
+    border-radius:10px;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+}
