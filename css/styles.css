@@ -99,3 +99,29 @@ input{
     width:100%;
     padding:10px;
 }
+
+.weekdays{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+    margin-bottom:10px;
+}
+
+.weekdays div{
+    text-align:center;
+    font-weight:bold;
+    padding:10px;
+    background:#0f6cbd;
+    color:white;
+    border-radius:8px;
+}
+
+#calendar{
+    display:grid;
+    grid-template-columns:repeat(7,1fr);
+    gap:10px;
+}
+
+.empty{
+    visibility:hidden;
+}

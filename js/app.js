@@ -19,34 +19,72 @@ const solicitudes = {
 
 };
 
-function generarCalendario(){
+function generarCalendario() {
 
-    const today = new Date();
+    calendar.innerHTML = "";
+
+    const hoy = new Date();
+
+    let fecha = new Date(hoy);
 
     let laborables = 0;
 
-    let fecha = new Date(today);
+    /*
+       Conversión:
+       JS:
+       domingo=0
+       lunes=1
+       ...
+       sábado=6
+
+       Nosotros:
+       lunes=0
+       martes=1
+       ...
+       domingo=6
+    */
+
+    let primerDia = hoy.getDay();
+
+    if(primerDia === 0){
+        primerDia = 6;
+    }else{
+        primerDia = primerDia - 1;
+    }
+
+    for(let i=0;i<primerDia;i++){
+
+        const vacio =
+            document.createElement("div");
+
+        vacio.classList.add("empty");
+
+        calendar.appendChild(vacio);
+    }
 
     while(laborables < 30){
 
-        const diaSemana = fecha.getDay();
-
         const fechaISO =
-            fecha.toISOString().split('T')[0];
+            fecha.toISOString().split("T")[0];
+
+        const diaSemana =
+            fecha.getDay();
 
         const div =
-            document.createElement('div');
+            document.createElement("div");
 
-        div.classList.add('day');
+        div.classList.add("day");
 
-        div.innerHTML =
+        div.textContent =
             fecha.getDate();
 
         if(
             diaSemana === 0 ||
             diaSemana === 6
         ){
-            div.classList.add('disabled');
+
+            div.classList.add("disabled");
+
         }else{
 
             laborables++;
@@ -55,51 +93,47 @@ function generarCalendario(){
                 solicitudes[fechaISO] || 0;
 
             if(totalSolicitudes > 0){
-                div.classList.add('yellow');
+                div.classList.add("yellow");
             }
 
             if(totalSolicitudes >= 4){
-                div.classList.remove('yellow');
-                div.classList.add('red');
+                div.classList.remove("yellow");
+                div.classList.add("red");
             }
 
-            div.addEventListener('click',()=>{
+            div.addEventListener("click",()=>{
+
+                document
+                    .querySelectorAll(".day")
+                    .forEach(d =>
+                        d.classList.remove("selected")
+                    );
 
                 if(selectedDate === fechaISO){
 
                     selectedDate = null;
 
-                    div.classList.remove('selected');
-
-                    btnSolicitar.disabled=true;
+                    btnSolicitar.disabled = true;
 
                     return;
                 }
 
-                document
-                    .querySelectorAll('.day')
-                    .forEach(d =>
-                        d.classList.remove('selected')
-                    );
-
                 selectedDate = fechaISO;
 
-                div.classList.add('selected');
+                div.classList.add("selected");
 
-                btnSolicitar.disabled=false;
+                btnSolicitar.disabled = false;
 
             });
-
         }
 
         calendar.appendChild(div);
 
-        fecha.setDate(fecha.getDate()+1);
-
+        fecha.setDate(
+            fecha.getDate()+1
+        );
     }
-
 }
-
 generarCalendario();
 
 btnSolicitar.addEventListener('click',()=>{
